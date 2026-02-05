@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N1 Tools - Offline Developer Utilities</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-box">
+                    <span class="logo-n">N</span><span class="logo-1">1</span>
+                </div>
+                <span class="logo-text">Tools</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-page="home">Home</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Encode/Decode ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" data-page="base64">Base64</a></li>
+                        <li><a href="#" data-page="url-encode">URL Encode/Decode</a></li>
+                        <li><a href="#" data-page="html-encode">HTML Encode/Decode</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Formatters ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" data-page="json-formatter">JSON Formatter</a></li>
+                        <li><a href="#" data-page="sql-formatter">SQL Formatter</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Calculators ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" data-page="date-diff">Date Difference</a></li>
+                        <li><a href="#" data-page="date-calc">Date Calculator</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Converters ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" data-page="excel-tuple">Excel to Tuple</a></li>
+                        <li><a href="#" data-page="csv-json">CSV to JSON</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <h1 class="hero-title">
+                    <span class="gradient-text">N1 Tools</span>
+                </h1>
+                <p class="hero-subtitle">Your Offline Developer Utility Toolbox</p>
+                <p class="hero-description">
+                    A collection of essential developer tools that work completely offline. 
+                    No server calls, no data uploads - everything runs in your browser.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                    <h3>Encode/Decode</h3>
+                    <p>Base64, URL, and HTML encoding/decoding utilities</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-code"></i></div>
+                    <h3>Formatters</h3>
+                    <p>Beautify and format JSON, SQL, and other code</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-calculator"></i></div>
+                    <h3>Calculators</h3>
+                    <p>Date difference, date arithmetic, and more</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-exchange-alt"></i></div>
+                    <h3>Converters</h3>
+                    <p>Convert Excel data to tuples, CSV to JSON, and more</p>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2>Why N1 Tools?</h2>
+                <div class="info-points">
+                    <div class="info-point">
+                        <span class="check-icon"><i class="fas fa-check-circle"></i></span>
+                        <div>
+                            <strong>100% Offline</strong>
+                            <p>Works without internet. All processing happens in your browser.</p>
+                        </div>
+                    </div>
+                    <div class="info-point">
+                        <span class="check-icon"><i class="fas fa-check-circle"></i></span>
+                        <div>
+                            <strong>Privacy First</strong>
+                            <p>Your data never leaves your computer. No server uploads.</p>
+                        </div>
+                    </div>
+                    <div class="info-point">
+                        <span class="check-icon"><i class="fas fa-check-circle"></i></span>
+                        <div>
+                            <strong>Fast & Lightweight</strong>
+                            <p>Minimal design with maximum performance.</p>
+                        </div>
+                    </div>
+                    <div class="info-point">
+                        <span class="check-icon"><i class="fas fa-check-circle"></i></span>
+                        <div>
+                            <strong>No Installation</strong>
+                            <p>Just open in your browser and start using.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Excel to Tuple Page -->
+        <div id="excel-tuple" class="page">
+            <h1 class="page-title">Excel to Tuple Converter</h1>
+            <p class="page-description">Paste Excel values and convert them to Python tuples for SQL queries</p>
+            
+            <div class="tool-container">
+                <div class="input-section">
+                    <label>Input (Paste Excel Values)</label>
+                    <textarea id="excel-input" placeholder="Paste your Excel data here...&#10;Example:&#10;1&#10;2&#10;3"></textarea>
+                </div>
+                <div class="controls">
+                    <button class="btn btn-primary" id="convert-tuple">Convert to Tuple</button>
+                    <button class="btn btn-secondary" id="copy-tuple">Copy Result</button>
+                </div>
+                <div class="output-section">
+                    <label>Output (Python Tuple)</label>
+                    <textarea id="tuple-output" readonly placeholder="Result will appear here..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Date Difference Calculator -->
+        <div id="date-diff" class="page">
+            <h1 class="page-title">Date Difference Calculator</h1>
+            <p class="page-description">Calculate the difference between two dates</p>
+            
+            <div class="tool-container">
+                <div class="date-inputs">
+                    <div class="input-group">
+                        <label>Start Date</label>
+                        <input type="date" id="start-date" class="date-input">
+                    </div>
+                    <div class="input-group">
+                        <label>End Date</label>
+                        <input type="date" id="end-date" class="date-input">
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="calc-diff">Calculate Difference</button>
+                <div class="result-box" id="date-result">
+                    <p>Select both dates and click calculate</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Base64 Encoder/Decoder -->
+        <div id="base64" class="page">
+            <h1 class="page-title">Base64 Encoder/Decoder</h1>
+            <p class="page-description">Encode or decode Base64 strings</p>
+            
+            <div class="tool-container">
+                <div class="input-section">
+                    <label>Input</label>
+                    <textarea id="base64-input" placeholder="Enter text to encode or Base64 to decode..."></textarea>
+                </div>
+                <div class="controls">
+                    <button class="btn btn-primary" id="encode-base64">Encode</button>
+                    <button class="btn btn-primary" id="decode-base64">Decode</button>
+                    <button class="btn btn-secondary" id="copy-base64">Copy Result</button>
+                </div>
+                <div class="output-section">
+                    <label>Output</label>
+                    <textarea id="base64-output" readonly placeholder="Result will appear here..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- JSON Formatter -->
+        <div id="json-formatter" class="page">
+            <h1 class="page-title">JSON Formatter</h1>
+            <p class="page-description">Format and validate JSON data</p>
+            
+            <div class="tool-container">
+                <div class="input-section">
+                    <label>Input JSON</label>
+                    <textarea id="json-input" placeholder='Enter JSON here... Example: {"name":"John","age":30}'></textarea>
+                </div>
+                <div class="controls">
+                    <button class="btn btn-primary" id="format-json"><i class="fas fa-align-left"></i> Format</button>
+                    <button class="btn btn-primary" id="minify-json"><i class="fas fa-compress"></i> Minify</button>
+                    <button class="btn btn-secondary" id="copy-json"><i class="fas fa-copy"></i> Copy Result</button>
+                    <button class="btn btn-secondary" id="fullscreen-json"><i class="fas fa-expand"></i> Full Screen</button>
+                </div>
+                <div class="output-section">
+                    <label>Formatted JSON</label>
+                    <textarea id="json-output" readonly placeholder="Formatted JSON will appear here..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Placeholder pages for other tools -->
+        <div id="url-encode" class="page">
+            <h1 class="page-title">URL Encoder/Decoder</h1>
+            <p class="page-description">Coming soon...</p>
+        </div>
+
+        <div id="html-encode" class="page">
+            <h1 class="page-title">HTML Encoder/Decoder</h1>
+            <p class="page-description">Coming soon...</p>
+        </div>
+
+        <div id="sql-formatter" class="page">
+            <h1 class="page-title">SQL Formatter</h1>
+            <p class="page-description">Format and beautify SQL queries</p>
+            
+            <div class="tool-container">
+                <div class="input-section">
+                    <label>Input SQL</label>
+                    <textarea id="sql-input" placeholder="Enter SQL query here... Example: SELECT * FROM users WHERE id=1"></textarea>
+                </div>
+                <div class="controls">
+                    <button class="btn btn-primary" id="format-sql"><i class="fas fa-align-left"></i> Format</button>
+                    <button class="btn btn-primary" id="minify-sql"><i class="fas fa-compress"></i> Minify</button>
+                    <button class="btn btn-secondary" id="copy-sql"><i class="fas fa-copy"></i> Copy Result</button>
+                    <button class="btn btn-secondary" id="fullscreen-sql"><i class="fas fa-expand"></i> Full Screen</button>
+                </div>
+                <div class="output-section">
+                    <label>Formatted SQL</label>
+                    <textarea id="sql-output" readonly placeholder="Formatted SQL will appear here..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div id="date-calc" class="page">
+            <h1 class="page-title">Date Calculator</h1>
+            <p class="page-description">Coming soon...</p>
+        </div>
+
+        <div id="csv-json" class="page">
+            <h1 class="page-title">CSV to JSON Converter</h1>
+            <p class="page-description">Coming soon...</p>
+        </div>
+    </main>
+
+    <!-- Fullscreen Modal -->
+    <div id="fullscreen-modal" class="fullscreen-modal">
+        <div class="fullscreen-header">
+            <div class="fullscreen-title">
+                <i class="fas fa-code"></i>
+                <span id="fullscreen-mode-title">Viewer</span>
+            </div>
+            <div class="fullscreen-actions">
+                <input type="text" id="fullscreen-search" placeholder="Search..." class="fullscreen-search">
+                <button class="btn-icon" id="search-prev" title="Previous"><i class="fas fa-chevron-up"></i></button>
+                <button class="btn-icon" id="search-next" title="Next"><i class="fas fa-chevron-down"></i></button>
+                <span id="search-count" class="search-count"></span>
+                <button class="btn-icon" id="close-fullscreen" title="Close"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        <div class="fullscreen-content">
+            <pre id="fullscreen-text"></pre>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>N1 Tools - 100% Offline • No Data Collection • Open Source</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
